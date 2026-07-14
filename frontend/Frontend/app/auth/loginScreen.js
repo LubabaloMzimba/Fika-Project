@@ -35,6 +35,7 @@ const LoginScreen = () => {
   const [callingCode, setCallingCode] = useState("27");
   const [countryCode, setCountryCode] = useState("ZA");
   const [isLoading, setIsLoading] = useState(false);
+  const [securePassword, setSecurePassword] = useState(true);
   const { setProfileData } = useProfile();
   const phoneInput = useRef(null);
 
@@ -198,12 +199,19 @@ const LoginScreen = () => {
             placeholderTextColor={Colors.grayColor}
             value={password}
             onChangeText={setPassword}
-            secureTextEntry
+            secureTextEntry={securePassword}
             autoCapitalize="none"
             autoCorrect={false}
             textContentType="password"
             autoComplete="password"
           />
+          <TouchableOpacity activeOpacity={0.7} onPress={() => setSecurePassword(!securePassword)}>
+            <Ionicons
+              name={securePassword ? "eye-off-outline" : "eye-outline"}
+              color={Colors.grayColor}
+              size={18}
+            />
+          </TouchableOpacity>
         </View>
       </View>
     );

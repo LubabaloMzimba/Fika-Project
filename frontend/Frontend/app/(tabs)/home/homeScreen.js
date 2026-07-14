@@ -1489,11 +1489,9 @@ import {
   TouchableWithoutFeedback,
   View
 } from "react-native";
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
-import MapViewDirections from 'react-native-maps-directions';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { API_HOST } from "../../../constants/apiConfig";
-import { Key } from "../../../constants/key";
 import { LIVE_TRACKING_DELTA, MAP_THEME } from "../../../constants/mapTheme";
 import {
   Colors,
@@ -1504,9 +1502,9 @@ import {
 import { VEHICLE_TYPE_KEYS } from "../../../constants/vehicleTypes";
 import api from "../../../services/api";
 import socket from "../../../services/socketService";
+import { decodePolyline } from "../../../utils/decodePolyline";
 import { useProfile } from "../../context/ProfileContext";
 
-const GOOGLE_MAPS_API_KEY = Key.apiKey;
 const customMapTheme = MAP_THEME;
 
 const calculateBearing = (startLat, startLng, endLat, endLng) => {
@@ -1553,7 +1551,8 @@ const MapSection = ({
   showMap,
   mapRef,
   heading,
-  nearbyCars = []
+  nearbyCars = [],
+  routeCoordinates = []
 }) => {
 
   useEffect(() => {
@@ -1563,9 +1562,18 @@ const MapSection = ({
         longitude: currentLocation.longitude,
         latitudeDelta: MAP_ZOOM_DELTA,
         longitudeDelta: MAP_ZOOM_DELTA,
-      }, 1000); 
+      }, 1000);
     }
   }, [currentLocation, destinationCoords, showMap]);
+
+  useEffect(() => {
+    if (routeCoordinates.length > 0 && mapRef.current) {
+      mapRef.current.fitToCoordinates(routeCoordinates, {
+        edgePadding: { top: 100, right: 50, bottom: 300, left: 50 },
+        animated: true,
+      });
+    }
+  }, [routeCoordinates]);
   
   if (!showMap || !currentLocation) {
     return null;
@@ -1590,14 +1598,12 @@ const MapSection = ({
             latitude: currentLocation.latitude,
             longitude: currentLocation.longitude,
           }}
-          flat={true}
-          rotation={heading}
-          anchor={{ x: 0.5, y: 1 }}
+          anchor={{ x: 0.5, y: 0.5 }}
+          zIndex={999}
         >
-          <Image 
-            source={require("../../../assets/images/car.png")} 
-            style={{ width: 42, height: 42, resizeMode: 'contain' }}
-          />
+          <View style={styles.currentLocationDotOuter}>
+            <View style={styles.currentLocationDotInner} />
+          </View>
         </Marker>
         
         {nearbyCars.map((car) => (
@@ -1627,30 +1633,11 @@ const MapSection = ({
           />
         )}
 
-        {destinationCoords && (
-          <MapViewDirections
-            origin={currentLocation}
-            destination={destinationCoords}
-            apikey={GOOGLE_MAPS_API_KEY}
+        {routeCoordinates.length > 0 && (
+          <Polyline
+            coordinates={routeCoordinates}
             strokeWidth={5}
             strokeColor='#1A202C'
-            onReady={(result) => {
-              mapRef.current.fitToCoordinates(
-                result.coordinates,
-                {
-                  edgePadding: {
-                    top: 100,
-                    right: 50,
-                    bottom: 300,
-                    left: 50,
-                  },
-                  animated: true,
-                }
-              );
-            }}
-            onError={(error) => {
-              console.log(error);
-            }}
           />
         )}
       </MapView>
@@ -1672,6 +1659,7 @@ const HomeScreen = () => {
   const [currentLocation, setCurrentLocation] = useState(null);
   const [numberOfChairs, setNumberOfChairs] = useState(1);
   const mapRef = useRef(null);
+  const locationSubscription = useRef(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [locationModalVisible, setLocationModalVisible] = useState(false);
   const [destinationModalVisible, setDestinationModalVisible] = useState(false); 
@@ -1681,6 +1669,7 @@ const HomeScreen = () => {
   const [destinationSearchResults, setDestinationSearchResults] = useState([]); 
   const router = useRouter();
   const [destinationCoords, setDestinationCoords] = useState(null);
+  const [routeCoordinates, setRouteCoordinates] = useState([]);
   const [selectedRideType, setSelectedRideType] = useState('standard');
   const [previousLocation, setPreviousLocation] = useState(null);
   const [heading, setHeading] = useState(0);
@@ -1693,6 +1682,7 @@ const HomeScreen = () => {
         : `http://${API_HOST}${profileData.profile_photo}`)
     : null;
   const firstName = profileData?.full_name?.split(" ")[0] || "John Doe";
+  const currentLocationRef = useRef(currentLocation);
 
   useEffect(() => {
     if (isFocused) {
@@ -1701,7 +1691,45 @@ const HomeScreen = () => {
   }, [isFocused]);
 
   useEffect(() => {
+    currentLocationRef.current = currentLocation;
+  }, [currentLocation]);
+
+  useEffect(() => {
     getCurrentLocation();
+  }, []);
+
+  useEffect(() => {
+    const startLocationTracking = async () => {
+      try {
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== 'granted') return;
+
+        locationSubscription.current = await Location.watchPositionAsync(
+          {
+            accuracy: Location.Accuracy.High,
+            timeInterval: 5000,
+            distanceInterval: 5,
+          },
+          (location) => {
+            setCurrentLocation({
+              latitude: location.coords.latitude,
+              longitude: location.coords.longitude,
+            });
+          }
+        );
+      } catch (err) {
+        console.log("Rider location tracking setup failure:", err);
+      }
+    };
+
+    startLocationTracking();
+
+    return () => {
+      if (locationSubscription.current) {
+        locationSubscription.current.remove();
+        locationSubscription.current = null;
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -1734,11 +1762,41 @@ const HomeScreen = () => {
         showAddressAlert("Pickup", address);
       } else {
         setDestinationAddress(address);
-        showAddressAlert("Destination", address);
       }
     }
   }, [address, addressFor, isFocused]);
-  
+
+  useEffect(() => {
+    const origin = currentLocationRef.current;
+    if (!origin || !destinationCoords) {
+      setRouteCoordinates([]);
+      return;
+    }
+
+    let cancelled = false;
+    const fetchRoute = async () => {
+      try {
+        const response = await api.get('/rides/directions/', {
+          params: {
+            origin_lat: origin.latitude,
+            origin_lng: origin.longitude,
+            destination_lat: destinationCoords.latitude,
+            destination_lng: destinationCoords.longitude,
+          },
+        });
+        if (!cancelled && response.data?.polyline) {
+          setRouteCoordinates(decodePolyline(response.data.polyline));
+        }
+      } catch (error) {
+        console.log("Directions fetch error:", error);
+        if (!cancelled) setRouteCoordinates([]);
+      }
+    };
+
+    fetchRoute();
+    return () => { cancelled = true; };
+  }, [destinationCoords]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowMap(true);
@@ -1889,7 +1947,6 @@ const HomeScreen = () => {
           setDestinationModalVisible(false);
           setDestinationSearchText("");
           setDestinationSearchResults([]);
-          showAddressAlert("Destination", description);
         } else {
           setPickupAddress(description);
           setCurrentLocation({
@@ -2235,6 +2292,7 @@ const HomeScreen = () => {
           mapRef={mapRef}
           heading={heading}
           nearbyCars={nearbyCars}
+          routeCoordinates={routeCoordinates}
         />
         {rideSelectionCard()}
       </View>
@@ -2257,6 +2315,22 @@ const styles = StyleSheet.create({
   Map: {
     width: '100%',
     height: '100%',
+  },
+  currentLocationDotOuter: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: 'rgba(0, 50, 49, 0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  currentLocationDotInner: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: Colors.primaryColor,
+    borderWidth: 2,
+    borderColor: Colors.whiteColor,
   },
   simpleMarker: {
     width: 38,

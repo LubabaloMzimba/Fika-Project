@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 from .views import (
     PlacesAutocompleteView,
     PlaceDetailsView,
+    RouteDirectionsView,
     RideEstimateView,
     RideViewSet,
     DriverRideRequestsView,
@@ -32,6 +33,7 @@ urlpatterns = [
     # Standalone APIView Endpoints
     path('places/autocomplete/', PlacesAutocompleteView.as_view(), name='places_autocomplete'),
     path('places/details/', PlaceDetailsView.as_view(), name='place_details'),
+    path('directions/', RouteDirectionsView.as_view(), name='directions'),
     path('estimate/', RideEstimateView.as_view(), name='ride_estimate'),
     path('driver/requests/', DriverRideRequestsView.as_view(), name='driver_requests'),
     path('driver/accept/<uuid:ride_id>/', DriverAcceptRideView.as_view(), name='driver_accept_ride'),

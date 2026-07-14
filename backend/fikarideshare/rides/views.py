@@ -1154,6 +1154,44 @@ class PlaceDetailsView(APIView):
         return Response(place)
 
 
+class RouteDirectionsView(APIView):
+    """
+    Proxies Google Directions so the API key never ships to clients.
+
+    react-native-maps-directions calls Google's Directions endpoint directly
+    from the device, which needs an unrestricted key - the client only has
+    the Maps-SDK-restricted key, so that call always fails silently. Route
+    it through here instead, using the backend's unrestricted key.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            origin_lat = float(request.query_params.get('origin_lat'))
+            origin_lng = float(request.query_params.get('origin_lng'))
+            destination_lat = float(request.query_params.get('destination_lat'))
+            destination_lng = float(request.query_params.get('destination_lng'))
+        except (TypeError, ValueError):
+            return Response(
+                {'error': 'origin_lat, origin_lng, destination_lat and destination_lng are required'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        directions = GoogleMapsService().get_directions(
+            origin=(origin_lat, origin_lng),
+            destination=(destination_lat, destination_lng),
+        )
+        if not directions:
+            return Response({'error': 'No route found'}, status=status.HTTP_404_NOT_FOUND)
+
+        return Response({
+            'distance_meters': directions['distance_meters'],
+            'duration_seconds': directions['duration_seconds'],
+            'polyline': directions['polyline'],
+        })
+
+
 class RideEstimateView(APIView):
     """
     Get fare estimate for a ride.
