@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import { Image, StyleSheet, View } from "react-native";
 import MyStatusBar from "../components/myStatusBar";
 import { Colors, Sizes } from "../constants/styles";
+import { clearSession, refreshSession } from "../services/authSession";
 
 const SplashScreen = () => {
 
@@ -15,8 +16,28 @@ const SplashScreen = () => {
     let active = true;
     const timer = setTimeout(async () => {
       try {
-        const token = await SecureStore.getItemAsync('userToken');
-        if (token) {
+        const refreshToken = await SecureStore.getItemAsync('refreshToken');
+        if (refreshToken) {
+          try {
+            // Proactively refresh on cold start instead of only trusting a
+            // cached access token's presence - this surfaces a truly-dead
+            // session immediately, before the user ever sees the home screen.
+            await refreshSession();
+          } catch (refreshError) {
+            if (refreshError.response) {
+              // Server rejected the refresh token (expired/blacklisted) -
+              // the session is genuinely over.
+              await clearSession();
+              if (active) {
+                navigation.push("onboarding/onboardingScreen");
+              }
+              return;
+            }
+            // Network/timeout error - unknown whether the session is dead.
+            // Fail soft: proceed with the cached session and let api.js's
+            // interceptor sort it out on the next real request.
+          }
+
           const userDataRaw = await AsyncStorage.getItem('userData');
           if (userDataRaw) {
             const userData = JSON.parse(userDataRaw);

@@ -99,21 +99,15 @@ const LoginScreen = () => {
         
         };
       }
-      const token = response.data.access_token;
-      if (token) {
-        await AsyncStorage.setItem('token', token);
-        console.log("Token stored successfully:", token);
-        
-        if ( response.data.user.id && response.data.user.is_driver === true) {
-          console.log("Navigating to Driver Panel...");
-          router.replace("/(driverTabs)/home/homeScreen");
-        } else {
-          console.log("Navigating to Rider Panel...");
-          // router.replace("/pickLocation/pickLocationScreen"); // Or your main passenger home screen
-          router.replace("/(tabs)/home/homeScreen");
-        }
-        
-    }
+      if (response.data.user.id && response.data.user.is_driver === true) {
+        console.log("Navigating to Driver Panel...");
+        router.replace("/(driverTabs)/home/homeScreen");
+      } else {
+        console.log("Navigating to Rider Panel...");
+        // router.replace("/pickLocation/pickLocationScreen"); // Or your main passenger home screen
+        router.replace("/(tabs)/home/homeScreen");
+      }
+
       console.log("Identity context successfully stored locally.");
 
     }
