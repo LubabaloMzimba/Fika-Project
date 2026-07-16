@@ -1637,7 +1637,7 @@ const MapSection = ({
           <Polyline
             coordinates={routeCoordinates}
             strokeWidth={5}
-            strokeColor={Colors.secondaryColor}
+            strokeColor={Colors.blackColor}
           />
         )}
       </MapView>
@@ -2320,7 +2320,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: 'rgba(0, 50, 49, 0.2)',
+    backgroundColor: 'rgba(255, 140, 0, 0.2)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -2328,7 +2328,7 @@ const styles = StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: Colors.primaryColor,
+    backgroundColor: Colors.secondaryColor,
     borderWidth: 2,
     borderColor: Colors.whiteColor,
   },
