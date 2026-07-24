@@ -65,7 +65,7 @@ const SplashScreen = () => {
   }, [])
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.primaryColor }}>
+    <View style={{ flex: 1, backgroundColor: Colors.whiteColor }}>
       <MyStatusBar />
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
         {appIcon()}
@@ -77,7 +77,7 @@ const SplashScreen = () => {
     return (
       <View style={{ margin: Sizes.fixPadding * 2.0, alignItems: "center" }}>
         <Image
-          source={require("../assets/images/FIKA_ppLogo.jpeg")}
+          source={require("../assets/images/splash-icon.png")}
           style={styles.appIcon}
         />
         {/* <Text style={{ ...Fonts.whiteColor28SemiBold }}>Fika</Text> */}
@@ -90,10 +90,8 @@ export default SplashScreen;
 
 const styles = StyleSheet.create({
   appIcon: {
-    // height: 100.0,
-    // width: screenWidth / 2.0,
+    width: 200,
+    height: 200,
     resizeMode: "contain",
-    marginVertical: -Sizes.fixPadding,
-    tintColor: Colors.whiteColor,
   },
 });

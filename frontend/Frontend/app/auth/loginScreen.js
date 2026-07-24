@@ -248,11 +248,7 @@ const LoginScreen = () => {
       <View style={{ alignItems: "center", marginTop: Sizes.fixPadding * 2 }}>
         <Text style={{ ...Fonts.grayColor15Medium }}>Don't have an account?</Text>
         <TouchableOpacity onPress={() => router.push("/auth/registerScreen")}>
-          <Text style={{ ...Fonts.primaryColor16Bold, marginTop: Sizes.fixPadding }}>create rider</Text>
-        </TouchableOpacity>
-
-         <TouchableOpacity onPress={() => router.push("/auth/DriverRegisterScreen")}>
-          <Text style={{ ...Fonts.primaryColor16Bold, marginTop: Sizes.fixPadding }}>create driver</Text>
+          <Text style={{ ...Fonts.primaryColor16Bold, marginTop: Sizes.fixPadding }}>Sign up</Text>
         </TouchableOpacity>
       </View>
     );
