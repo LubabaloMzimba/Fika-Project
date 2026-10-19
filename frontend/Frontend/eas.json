@@ -41,6 +41,7 @@
         "buildType": "apk"
       },
       "env": {
+        "NPM_CONFIG_LEGACY_PEER_DEPS": "true",
         "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_IOS": "AIzaSyAHqBJa0npG2kaf1mOIMHxhTj365WbRjQQ",
         "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID": "AIzaSyAl1KKFiaDzCLrIbwLAtZdZTHtnklHgif0"
       }
@@ -48,6 +49,7 @@
     "production": {
       "autoIncrement": true,
       "env": {
+        "NPM_CONFIG_LEGACY_PEER_DEPS": "true",
         "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_IOS": "AIzaSyAHqBJa0npG2kaf1mOIMHxhTj365WbRjQQ",
         "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID": "AIzaSyAl1KKFiaDzCLrIbwLAtZdZTHtnklHgif0"
       }
