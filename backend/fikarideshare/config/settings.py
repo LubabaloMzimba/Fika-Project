@@ -70,7 +70,7 @@ ALLOWED_HOSTS = [h for h in config('ALLOWED_HOSTS', default='').split(',') if h]
 ALLOWED_HOSTS += ['.herokuapp.com']
 CSRF_TRUSTED_ORIGINS = ['https://*.herokuapp.com']
 GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY')
-
+SECURE_REFERRER_POLICY = "no-referrer-when-downgrade"
 # Application definition
 INSTALLED_APPS = [
     # Django Channels (must be first for ASGI)
