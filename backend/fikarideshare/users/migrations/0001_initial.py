@@ -32,7 +32,7 @@ class Migration(migrations.Migration):
                 ('user_type', models.CharField(choices=[('rider', 'Rider'), ('driver', 'Driver'), ('both', 'Both')], default='rider', max_length=10)),
                 ('is_active', models.BooleanField(default=True)),
                 ('is_staff', models.BooleanField(default=False)),
-                ('is_online', models.BooleanField(default=False)),
+                ('is_online', models.BooleanField(default=True)),
                 ('kyc_status', models.CharField(choices=[('pending', 'Pending'), ('in_progress', 'In Progress'), ('verified', 'Verified'), ('rejected', 'Rejected')], default='pending', max_length=20)),
                 ('email_verified', models.BooleanField(default=False)),
                 ('phone_verified', models.BooleanField(default=False)),

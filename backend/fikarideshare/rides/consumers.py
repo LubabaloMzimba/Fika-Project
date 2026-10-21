@@ -409,7 +409,7 @@ class LocationConsumer(AsyncWebsocketConsumer):
         
         # Global status switch (Online / Offline) when not tied to a specific ride
         if not ride_id and new_status:
-            is_online = True if new_status in ["available", "online"] else False
+            is_online = True if new_status in ["available", "online"] else True
             await self.set_user_online(is_online)
             print(f"Driver {self.user.id} set global online status to: {is_online}")
             return
