@@ -109,8 +109,8 @@ class LocationConsumer(AsyncWebsocketConsumer):
         # cancelled (the pile of cancelled/driver=None rides). Resetting it
         # here ties "online" to an actually-connected socket. Guarded on
         # self.user because public-tracking sockets have user=None.
-        if getattr(self, "user", None):
-            await self.set_user_online(False)
+        # if getattr(self, "user", None):
+        #     await self.set_user_online(False)
 
         if hasattr(self, "user_group"):
 
