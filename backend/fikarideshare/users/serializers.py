@@ -52,6 +52,7 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
    
     def create(self, validated_data):
         validated_data.pop('password_confirm')
+        validated_data.setdefault('is_online', True)
         password = validated_data.pop('password')
        
         user = User.objects.create_user(
@@ -203,7 +204,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             'id', 'email', 'phone_number', 'first_name', 'last_name',
             'full_name', 'date_of_birth', 'profile_photo', 'user_type',
             'kyc_status', 'biometric_enabled', 'average_rating',
-            'total_ratings', 'is_driver', 'is_verified', 'created_at'
+            'total_ratings', 'is_driver', 'is_verified', 'is_online','created_at'
         ]
         read_only_fields = [
             'id', 'email', 'phone_number','kyc_status', 'average_rating',
