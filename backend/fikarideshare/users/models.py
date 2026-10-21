@@ -122,10 +122,7 @@ class User(AbstractBaseUser, PermissionsMixin):
             self.total_ratings += 1
             self.average_rating = total_rating_score / self.total_ratings
         self.save(update_fields=['average_rating', 'total_ratings'])
-    def save(self, *args, **kwargs):
-        # Force is_online to always be True for every user at all times
-        self.is_online = True
-        super().save(*args, **kwargs)
+    
 
 
 class BiometricData(models.Model):
