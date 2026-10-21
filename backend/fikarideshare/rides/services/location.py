@@ -78,44 +78,87 @@ class GoogleMapsService:
                 cache.set(cache_key, address, timeout=86400)
                 return address
         return None
-   
+
     def autocomplete(
-        self,
-        query: str,
-        latitude: Optional[float] = None,
-        longitude: Optional[float] = None,
-        country: str = 'za',
-    ) -> List[Dict]:
-        """
-        Places Autocomplete predictions for a partial search query.
-        """
-        params = {
-            'input': query,
-            'key': self.api_key,
-            'components': f'country:{country}',
-        }
-        if latitude is not None and longitude is not None:
-            params['location'] = f'{latitude},{longitude}'
-            params['radius'] = 50000
+            self,
+            query: str,
+            latitude: Optional[float] = None,
+            longitude: Optional[float] = None,
+            country: Optional[str] = None,
+        ) -> List[Dict]:
+            """
+            Places Autocomplete predictions for a partial search query.
+            Supports global search or optional country filtering/location biasing.
+            """
+            params = {
+                'input': query,
+                'key': self.api_key,
+            }
+            
+            # Only apply strict country restriction if explicitly passed
+            if country:
+                params['components'] = f'country:{country}'
 
-        response = requests.get(
-            f'{self.base_url}/place/autocomplete/json',
-            params=params,
-        )
+            # Bias results near the user's current GPS location if available (works for India, South Africa, or anywhere)
+            if latitude is not None and longitude is not None:
+                params['location'] = f'{latitude},{longitude}'
+                params['radius'] = 50000  # 50km bias radius
 
-        if response.status_code == 200:
-            data = response.json()
-            if data['status'] == 'OK':
-                return [
-                    {
-                        'place_id': p['place_id'],
-                        'description': p['description'],
-                        'main_text': p['structured_formatting']['main_text'],
-                        'secondary_text': p['structured_formatting'].get('secondary_text', ''),
-                    }
-                    for p in data['predictions']
-                ]
-        return []
+            response = requests.get(
+                f'{self.base_url}/place/autocomplete/json',
+                params=params,
+            )
+
+            if response.status_code == 200:
+                data = response.json()
+                if data['status'] == 'OK':
+                    return [
+                        {
+                            'place_id': p['place_id'],
+                            'description': p['description'],
+                            'main_text': p['structured_formatting']['main_text'],
+                            'secondary_text': p['structured_formatting'].get('secondary_text', ''),
+                        }
+                        for p in data['predictions']
+                    ]
+            return []
+    # def autocomplete(
+    #     self,
+    #     query: str,
+    #     latitude: Optional[float] = None,
+    #     longitude: Optional[float] = None,
+    #     country: str = 'za',
+    # ) -> List[Dict]:
+    #     """
+    #     Places Autocomplete predictions for a partial search query.
+    #     """
+    #     params = {
+    #         'input': query,
+    #         'key': self.api_key,
+    #         'components': f'country:{country}',
+    #     }
+    #     if latitude is not None and longitude is not None:
+    #         params['location'] = f'{latitude},{longitude}'
+    #         params['radius'] = 50000
+
+    #     response = requests.get(
+    #         f'{self.base_url}/place/autocomplete/json',
+    #         params=params,
+    #     )
+
+    #     if response.status_code == 200:
+    #         data = response.json()
+    #         if data['status'] == 'OK':
+    #             return [
+    #                 {
+    #                     'place_id': p['place_id'],
+    #                     'description': p['description'],
+    #                     'main_text': p['structured_formatting']['main_text'],
+    #                     'secondary_text': p['structured_formatting'].get('secondary_text', ''),
+    #                 }
+    #                 for p in data['predictions']
+    #             ]
+    #     return []
 
     def place_details(self, place_id: str) -> Optional[Dict]:
         """
