@@ -34,7 +34,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     user_type = models.CharField(max_length=10, choices=UserType.choices, default=UserType.RIDER)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
-    is_online = models.BooleanField(default=False)
+    is_online = models.BooleanField(default=TRUE)
 
     # Verification status
     kyc_status = models.CharField(max_length=20, choices=VerificationStatus.choices, default=VerificationStatus.PENDING)
