@@ -42,16 +42,16 @@
       },
       "env": {
         "NPM_CONFIG_LEGACY_PEER_DEPS": "true",
-        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_IOS": "AIzaSyAHqBJa0npG2kaf1mOIMHxhTj365WbRjQQ",
-        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID": "AIzaSyAl1KKFiaDzCLrIbwLAtZdZTHtnklHgif0"
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_IOS": "AIzaSyBa5FxG0v2xZQunjodLhZvA4tVgB8LLIEQ",
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID": "AIzaSyBa5FxG0v2xZQunjodLhZvA4tVgB8LLIEQ"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
         "NPM_CONFIG_LEGACY_PEER_DEPS": "true",
-        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_IOS": "AIzaSyAHqBJa0npG2kaf1mOIMHxhTj365WbRjQQ",
-        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID": "AIzaSyAl1KKFiaDzCLrIbwLAtZdZTHtnklHgif0"
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_IOS": "AIzaSyBa5FxG0v2xZQunjodLhZvA4tVgB8LLIEQ",
+        "EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID": "AIzaSyBa5FxG0v2xZQunjodLhZvA4tVgB8LLIEQ"
       }
     }
   },

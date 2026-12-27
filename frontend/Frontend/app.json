@@ -2,7 +2,6 @@
   "expo": {
     "name": "Fika",
     "slug": "Fika",
-    "owner": "fika2026",
     "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -14,7 +13,7 @@
       "buildNumber": "3.0.0",
       "supportsTablet": false,
       "config": {
-        "googleMapsApiKey": "AIzaSyAHqBJa0npG2kaf1mOIMHxhTj365WbRjQQ"
+        "googleMapsApiKey": "AIzaSyBa5FxG0v2xZQunjodLhZvA4tVgB8LLIEQ"
       },
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Fika needs your location to find nearby rides, show your position on the map, and track your trip in real time.",
@@ -39,7 +38,7 @@
       },
       "config": {
         "googleMaps": {
-          "apiKey": "AIzaSyAl1KKFiaDzCLrIbwLAtZdZTHtnklHgif0"
+          "apiKey": "AIzaSyBa5FxG0v2xZQunjodLhZvA4tVgB8LLIEQ"
         }
       },
       "permissions": [
@@ -108,7 +107,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "0cb1e987-80a2-4b3e-a373-a3ee49e59b31"
+        "projectId": "ff87afaf-9d59-4150-9a49-be711be0d1e5"
       }
     }
   }

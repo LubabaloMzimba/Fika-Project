@@ -6,7 +6,7 @@
 // Set EXPO_PUBLIC_API_HOST in your .env to your machine's LAN IP (the one
 // `python manage.py runserver 0.0.0.0:8000` is reachable on from your
 // phone/emulator) - see .env.example.
-export const API_HOST = process.env.EXPO_PUBLIC_API_HOST || 'fika-rideshare-api-90ac04a02a1f.herokuapp.com';
+export const API_HOST = process.env.EXPO_PUBLIC_API_HOST || 'fika-rideshare-backend-23511c9bd947.herokuapp.com';
 
 export const API_BASE_URL = `https://${API_HOST}/api`;
 
@@ -23,11 +23,11 @@ export const WS_TRACKING_URL = `${WS_BASE_URL}/ws/tracking/`;
 export const WS_SOS_BASE_URL = `${WS_BASE_URL}/ws/safety/sos/`;
 
 
-// API_HOST         = 'fika-rideshare-api-90ac04a02a1f.herokuapp.com'
-// export const API_BASE_URL     = `https://fika-rideshare-api-90ac04a02a1f.herokuapp.com/api`
-// export const WS_BASE_URL      = `wss://fika-rideshare-api-90ac04a02a1f.herokuapp.com`
-// export const WS_TRACKING_URL  = `wss://fika-rideshare-api-90ac04a02a1f.herokuapp.com/ws/tracking/`
-// export const WS_SOS_BASE_URL  = `wss://fika-rideshare-api-90ac04a02a1f.herokuapp.com/ws/safety/sos/`
+// API_HOST         = 'fika-rideshare-backend-23511c9bd947.herokuapp.com'
+// export const API_BASE_URL     = `https://fika-rideshare-backend-23511c9bd947.herokuapp.com/api`
+// export const WS_BASE_URL      = `wss://fika-rideshare-backend-23511c9bd947.herokuapp.com`
+// export const WS_TRACKING_URL  = `wss://fika-rideshare-backend-23511c9bd947.herokuapp.com/ws/tracking/`
+// export const WS_SOS_BASE_URL  = `wss://fika-rideshare-backend-23511c9bd947.herokuapp.com/ws/safety/sos/`
 
 
 // const API_HOST = process.env.EXPO_PUBLIC_API_HOST || 'fika-rideshare-api-90ac04a02a1f.herokuapp.com';
